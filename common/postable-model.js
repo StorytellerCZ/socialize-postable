@@ -10,19 +10,11 @@ export default ({ Meteor, LinkParent, Post, PostsCollection }) => {
             }
         }
         addPost(body) {
-            if (Meteor.isServer) {
-                return this.addPostAsync(body);
-            }
-            new Post({
-                body,
-                ...this.getLinkObject(),
-            }).save();
+            return this.addPostAsync(body);
         }
+
         async addPostAsync(body) {
-            new Post({
-                body,
-                ...this.getLinkObject(),
-            }).saveAsync();
+            await new Post({ body, ...this.getLinkObject() }).save();
         }
 
         /**
